@@ -1,4 +1,4 @@
-package gui;
+package guiFahrradgeschaeft;
 
 import business.Fahrrad;
 import business.FahrradgeschaeftModel;
@@ -172,7 +172,7 @@ public class FahrradgeschaeftView {
 	   	            txtFahrradtyp.getText(),
 	   	        	txtDamenHerrenKinder.getText().charAt(0),
 	    		    txtGroessen.getText().split(";")));
-	    		zeigeInformationsfensterAn("Das Fahrrad wurde aufgenommen!");
+	    		//zeigeInformationsfensterAn("Das Fahrrad wurde aufgenommen!");
 	       	}
 	       	catch(Exception exc){
 	       		zeigeFehlermeldungsfensterAn(exc.getMessage());

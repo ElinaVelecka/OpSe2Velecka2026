@@ -171,7 +171,7 @@ public class FahrradgeschaeftAnwendungssystem {
      	}
     }
    
-    private void zeigeFahrraederAn(){
+    public void zeigeFahrraederAn(){
     	if(this.fahrrad != null){
     		txtAnzeige.setText(
     			this.fahrrad.gibFahrradZurueck(' '));

@@ -1,4 +1,4 @@
-package gui;
+package guiFahrradgeschaeft;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -11,8 +11,9 @@ import business.FahrradgeschaeftModel;
 import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 import ownUtil.MeldungsfensterAnzeiger;
+import ownUtil.ObserverVonVelecka;
 
-public class FahrradgeschaeftControl {
+public class FahrradgeschaeftControl implements ObserverVonVelecka{
 	
 	private FahrradgeschaeftModel fahrradgeschaeftModel;
 	private FahrradgeschaeftView fahrradgeschaeftView;
@@ -20,8 +21,9 @@ public class FahrradgeschaeftControl {
 	
 	public FahrradgeschaeftControl(Stage primaryStage) {
 
-		this.fahrradgeschaeftModel = new FahrradgeschaeftModel();
+		this.fahrradgeschaeftModel = fahrradgeschaeftModel.getInstance();
 		this.fahrradgeschaeftView = new FahrradgeschaeftView(this, primaryStage, fahrradgeschaeftModel);
+		this.fahrradgeschaeftModel.addObserverVonVelecka(this);
 	}
 	
 	 public void leseAusDatei(String typ) {
@@ -30,8 +32,8 @@ public class FahrradgeschaeftControl {
 	      			
 	      			this.fahrradgeschaeftModel.leseAusDatei(typ);
 	      				
-	      	  			zeigeInformationsfensterAn(
-	      	  	   			"Das Fahrrad wurde gelesen!");
+	      	  			//zeigeInformationsfensterAn(
+	      	  	   		//	"Das Fahrrad wurde gelesen!");
 	      		
 		   			
 		   		
@@ -71,6 +73,12 @@ public class FahrradgeschaeftControl {
 		       	new MeldungsfensterAnzeiger(AlertType.ERROR,
 		        	"Fehler", meldung).zeigeMeldungsfensterAn();
 		    }
+
+			@Override
+			public void update() {
+				this.fahrradgeschaeftView.zeigeFahrraederAn();
+				
+			}
 
 		
 	
