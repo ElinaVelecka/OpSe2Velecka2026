@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import fabric.Creator;
@@ -16,7 +17,7 @@ import ownUtil.ObserverVonVelecka;
 
 public class FahrradgeschaeftModel implements ObservableVonVelecka {
 	
-	private Fahrrad fahrrad;
+	private ArrayList<Fahrrad> fahrrad = new ArrayList<Fahrrad>();
 	
 	private static FahrradgeschaeftModel theInstance;
 	
@@ -38,12 +39,12 @@ public class FahrradgeschaeftModel implements ObservableVonVelecka {
 	
 	
 
-	public Fahrrad getFahrrad() {
+	public ArrayList<Fahrrad> getFahrrad() {
 		return fahrrad;
 	}
 
-	public void setFahrrad(Fahrrad fahrrad) {
-		this.fahrrad = fahrrad;
+	public void addFahrrad(Fahrrad fahrrad) {
+		this.fahrrad.add(fahrrad);
 		notifyObserversVonVelecka();
 	} 
 	
@@ -63,11 +64,11 @@ public class FahrradgeschaeftModel implements ObservableVonVelecka {
 	      		
 	      		Product reader = creator.factoryMethod();
 	      			String[] zeile = reader.leseAusDatei();
-	      			this.fahrrad = new Fahrrad(zeile[0], 
+	      			this.fahrrad.add(new Fahrrad(zeile[0], 
 	      				zeile[1], 
 	      				zeile[2], 
 	      				zeile[3].charAt(0), 
-	      				zeile[4].split("_"));
+	      				zeile[4].split("_")));
 	      				reader.schliesseDatei();
 	      				notifyObserversVonVelecka();
 	      	  			
@@ -77,7 +78,9 @@ public class FahrradgeschaeftModel implements ObservableVonVelecka {
 			
 				BufferedWriter aus 
 					= new BufferedWriter(new FileWriter("FahrraederAusgabe.csv", true));
+				for(Fahrrad fahrrad : fahrrad) {
 				aus.write(fahrrad.gibFahrradZurueck(';'));
+				}
 				aus.close();
 		}
 

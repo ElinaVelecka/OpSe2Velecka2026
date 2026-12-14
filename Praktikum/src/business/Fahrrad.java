@@ -1,20 +1,25 @@
 package business;
 
+import java.util.ArrayList;
+
 public class Fahrrad {
 	
     private String name;
     private String rahmennummer;
     private String fahrradtyp;
     private char damenHerrenKinder;
-    private String[] groessen;
+    private ArrayList<String> groessen;
     
-    public Fahrrad(String name, String rahmennummer, String fahrradtyp,
-       	char damenHerrenKinder, String[] groessen){
+    public Fahrrad(String name, String rahmennummer, String fahrradtyp,	char damenHerrenKinder, String [] groessen){
+    	if(groessen == null) {
+			throw new IllegalArgumentException("Groesse fehlt");
+		}
     	this.name = name;
       	this.rahmennummer = rahmennummer;
        	this.fahrradtyp = fahrradtyp;
        	this.damenHerrenKinder = damenHerrenKinder;
-       	this.groessen = groessen;
+       	setGroessenAusStringArray(groessen);
+       	
     }
 
 	public String getName() {
@@ -49,21 +54,30 @@ public class Fahrrad {
 		this.damenHerrenKinder = damenHerrenKinder;
 	}
 
-	public String[] getGroessen() {
+	public ArrayList<String> getGroessen() {
 		return groessen;
 	}
 
-	public void setGroessen(String[] groessen) {
+	public void setGroessen(ArrayList<String> groessen) {
 		this.groessen = groessen;
+	}
+	
+	private void setGroessenAusStringArray(String [] groessen) {
+		
+		this.groessen = new ArrayList<String>();
+		
+		for(int i = 0; i<groessen.length;i++) {
+			this.groessen.add(groessen[i]);
+		}
 	}
 	
  	public String getGroessenAlsString(char trenner) {
 		String ergebnis = "";
 		int i = 0;
-		for(i = 0; i < this.getGroessen().length - 1; i++) {
-			ergebnis = ergebnis + this.getGroessen()[i] + trenner; 
+		for(i = 0; i < this.getGroessen().size() - 1; i++) {
+			ergebnis = ergebnis + this.getGroessen().get(i) + trenner; 
 		}
-		return ergebnis	+ this.getGroessen()[i];
+		return ergebnis	+ this.getGroessen().get(i);
 	}
 	
 	public String gibFahrradZurueck(char trenner){

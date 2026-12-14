@@ -144,29 +144,17 @@ public class FahrradgeschaeftView {
 		            zeigeFahrraederAn();
 		        } 
 	   	    });
-		    mnItmCsvImport.setOnAction(new EventHandler<ActionEvent>() {
-		    	@Override
-		        public void handle(ActionEvent e) {
-		       	 	fahrradgeschaeftControl.leseAusDatei("csv");
-		    	}
-		    });
-		    mnItmTxtImport.setOnAction(new EventHandler<ActionEvent>() {
-			    @Override
-			    public void handle(ActionEvent e) {
-			    	fahrradgeschaeftControl.leseAusDatei("txt");
-			    }
-	    	});
-		    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-				@Override
-				public void handle(ActionEvent e) {
-					fahrradgeschaeftControl.schreibeFahrraederInCsvDatei();
-				}	
-		    });
+		    mnItmCsvImport.setOnAction(e->fahrradgeschaeftControl.leseAusDatei("csv"));
+		    
+		    mnItmTxtImport.setOnAction(e-> fahrradgeschaeftControl.leseAusDatei("txt"));
+			   
+		    mnItmCsvExport.setOnAction(e->fahrradgeschaeftControl.schreibeFahrraederInCsvDatei());
+			
 	    }
 	   
 	   public void nehmeFahrradAuf(){
 	    	try{ 
-	    		this.fahrradgeschaeftModel.setFahrrad(new Fahrrad(
+	    		this.fahrradgeschaeftModel.addFahrrad(new Fahrrad(
 	    			txtName.getText(), 
 	   	            txtRahmennummer.getText(),
 	   	            txtFahrradtyp.getText(),
@@ -180,9 +168,12 @@ public class FahrradgeschaeftView {
 	    }
 	   
 	    public void zeigeFahrraederAn(){
-	    	if(this.fahrradgeschaeftModel.getFahrrad() != null){
-	    		txtAnzeige.setText(
-	    			this.fahrradgeschaeftModel.getFahrrad().gibFahrradZurueck(' '));
+	    	if(this.fahrradgeschaeftModel.getFahrrad().size()>0){
+	    		StringBuffer text = new StringBuffer();
+	    		for(Fahrrad fahrrad : this.fahrradgeschaeftModel.getFahrrad()) {
+	    			text.append(fahrrad.gibFahrradZurueck(' ')+ "\n");
+	    		}
+	    		txtAnzeige.setText(text.toString());
 	    	}
 	    	else{
 	    		zeigeInformationsfensterAn("Bisher wurde kein Fahrrad aufgenommen!");

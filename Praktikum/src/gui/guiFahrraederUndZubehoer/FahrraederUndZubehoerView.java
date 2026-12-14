@@ -1,5 +1,6 @@
 package gui.guiFahrraederUndZubehoer;
    
+import business.Fahrrad;
 import business.FahrradgeschaeftModel;
 import javafx.event.*;
 import javafx.scene.Scene;
@@ -30,8 +31,8 @@ private FahrradgeschaeftModel fahrradgeschaeftModel;
    	 FahrradgeschaeftModel fahrradgeschaeftModel){
     		Scene scene = new Scene(this.pane, 560, 340);
     		primaryStage.setScene(scene);
-    		primaryStage.setTitle("Anzeige von staedtischen " 
- 			+ "Einrichtungen");
+    		primaryStage.setTitle("Anzeige von Fahrraedern " 
+ 			+ "Fahrradgeschäft");
     		primaryStage.show();
     		this.fahrraederUndZubehoerControl 
  			= fahrraederUndZubehoerControl;
@@ -73,10 +74,13 @@ private FahrradgeschaeftModel fahrradgeschaeftModel;
     }
    
     public void zeigeFahrraederAn(){
-    		if(fahrradgeschaeftModel.getFahrrad() != null){
-    			txtAnzeigeFahrraeder.setText(
-    				fahrradgeschaeftModel.getFahrrad()
- 				.gibFahrradZurueck(' '));
+    		if(fahrradgeschaeftModel.getFahrrad().size()>0){
+    			StringBuffer text = new StringBuffer();
+    			for(Fahrrad fahrrad: this.fahrradgeschaeftModel.getFahrrad()) {
+    				text.append(fahrrad.gibFahrradZurueck(' ')+ "\n");
+    				
+    			}
+    			txtAnzeigeFahrraeder.setText(text.toString());
     		}
     		else{
     			zeigeInformationsfensterAn(
